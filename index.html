@@ -1044,7 +1044,7 @@ function renderHistory(){
   h+=(asc?depRow:'')+rows.join('')+(asc?'':depRow);
   const z=prac?fm(0):'—';
   h+=sm('Deposit',prac?fm(((P.t0||0)>=ps?(P.start||10000):0)+pcash.filter(c=>c.amt>0).reduce((a,c)=>a+c.amt,0)):'—',1)+sm('Withdrawal',prac?fm(pcash.filter(c=>c.amt<0).reduce((a,c)=>a+c.amt,0)):'—')+sm('Profit',fm(tot))+sm('Swap',z)+sm('Commission',z)+sm('Balance',bal==null?'—':fm(bal))+(hist.some(t=>t.sim)?'<div class="simnote"></div>':'');
-  if(!hist.length)h='<div class="empty"><b>No closed positions yet</b>Closed positions appear here.</div>'+h}
+  if(!hist.length)h='<div class="empty"><b>No closed positions yet</b></div>'+h}
  else if(hseg==='ord'){
   const ol=(prac?(P.olog||[]):[]).filter(o=>(o.time||0)>=ps).slice().sort((a,b)=>dir(a.time,b.time));
   h=!prac?'<div class="empty"><b>Deriv fills trades instantly</b>Every Deriv trade is a contract, so there are no pending orders. See Positions.</div>':ol.length?ol.map(o=>hrow(symLbl(o.sym),`${o.side}${o.type?' '+o.type:''} ${+o.stake}`,o.side,esc(o.state),'',`at ${f5(o.sym,o.price)}`,dts(o.time))).join(''):'<div class="empty"><b>No orders yet</b>Filled and cancelled orders appear here.</div>'}
