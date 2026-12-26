@@ -1,30 +1,19 @@
-MT5 DESK — DERIV TRADING PLATFORM
+MT5 Desk
 
-WHAT'S INSIDE
-- Live Deriv prices (public WebSocket) for forex, gold, crypto and synthetic indices, with search, categories and favourites.
-- Candle/line chart, M1-H1-H4-D1 timeframes, MA 20 / EMA 50, crosshair, pan/zoom, live price tag and trade lines.
-- Three account modes (top bar):
-    Practice    virtual $10,000, live Deriv prices, no login needed.
-    Deriv demo  real Deriv demo account through your own login.
-    Deriv real  real-money Deriv account (confirmation dialog before every trade, red banner).
-- Trades are Deriv multipliers (Buy = MULTUP, Sell = MULTDOWN) with stake, multiplier, stop loss, take profit.
-- ONE TRADE AT A TIME: you can open a buy or a sell, never both together. Close the open trade first.
-- PRACTICE MODE STARTS EVERY TRADE AT -$5 (change it in Settings). On Deriv accounts the P/L shown is always the broker's real figure.
-- Light / Match system / Dark theme switcher.
+ACCOUNTS (Settings > Account)
+- Deriv: virtual-money training account with live Deriv prices. Each trade starts at a small negative P/L (Settings > Settings > Trading).
+- Deriv real: your own real Deriv account via App ID + token. Asks to confirm each trade.
 
-CONNECT A DERIV ACCOUNT
-1. Register an app at developers.deriv.com to get an App ID.
-2. Create a Personal Access Token in your Deriv account with the "trade" scope.
-3. Click "Deriv demo" or "Deriv real", paste both, load your accounts, pick one.
-Tokens stay in this browser (session only unless you tick "Remember on this device").
+SCALPER (Settings > Scalper)
+Pair, lot size (from 0.01), direction (Random, Buy, Sell, Follow, Breakout, Mean reversion), max open trades (1-10),
+take profit, stop loss (0 = off), speed (Normal 80s, Fast 20s, Faster 10s, Fastest 1s), starting balance, outcome mode.
+Outcome mode "Simulated" scripts the results; History then shows "Includes simulated trades." at the bottom.
 
-IF LOGIN SAYS THE BROWSER COULD NOT REACH DERIV (CORS)
-Run the bundled relay and open the app from it:   node server.js   ->  http://localhost:8080
-It serves the app and forwards Deriv REST calls. Needs Node 14+, no packages.
+OTHER TOOLS
+- Statistics (Settings): win rate, drawdown, equity curve, by pair.
+- Trade journal: tap a trade in History to add a rating and note.
+- Balance popup (Trade, top left): deposit / withdrawal.
+- Settings > Settings: max stake, daily loss limit, real-trade confirmation, PIN app lock, CSV export.
 
-HOSTING
-Static hosting works for Practice mode. Deploy over HTTPS. For account login use the relay (or a host that forwards /deriv-rest/* to https://api.derivws.com/*).
-
-NOTES
-- Trading is risky; multipliers can lose the entire stake. Test on a demo account first.
-- Pending (entry-price) orders exist in Practice only; Deriv multipliers are market orders.
+RUN LOCALLY: node server.js, open http://localhost:8080
+Trading is risky; multipliers can lose the entire stake.

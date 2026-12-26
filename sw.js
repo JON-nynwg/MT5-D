@@ -1,5 +1,5 @@
-const CACHE='mt5-desk-v3-deriv';
-const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const CACHE='mt5-desk-v25-trade';
+const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','mt5-logo.png','fonts/roboto-condensed-latin-400-normal.woff2','fonts/roboto-condensed-latin-500-normal.woff2','fonts/roboto-condensed-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Network first so updates arrive; cached shell works offline. Never cache the Deriv relay.
