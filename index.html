@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>MT5 Desk — Deriv Trading</title>
 <meta name="description" content="Live Deriv market prices, one-trade-at-a-time execution, Deriv account and real Deriv trading.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MT5 Desk">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -252,6 +252,30 @@ dialog.sheet[open]{animation:up .22s ease-out}
 .phead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;margin-top:10px;border-top:1px solid var(--line);font-family:var(--cond);font-size:15px;color:var(--muted)}
 .phead button{border:0;background:none;color:var(--muted);font-size:18px;letter-spacing:2px;padding:0 4px}
 #curTtl.up{color:var(--buy,#3b82f6)}#curTtl.down{color:var(--sell,#ef4444)}
+/* photo chart + tab bar */
+body[data-v="chart"]{--bg:#fff;--fg:#111;--muted:#222;--line:#ddd;--grid:#ddd;--cup:#089981;--cdn:#f71219;background:#fff;color:#111;color-scheme:light}
+body[data-v="chart"] .hdr{min-height:0;padding-bottom:4px}
+.hv[data-v="chart"]{display:flex;justify-content:space-between}
+.hv[data-v="chart"] button{background:none;padding:4px;min-width:42px;height:44px;display:grid;place-items:center}
+.hv[data-v="chart"] svg{width:34px;height:34px}
+.hv[data-v="chart"] .tfBtn{font-size:22px;font-weight:500}
+.cv{bottom:calc(68px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.oct{flex:none;display:grid;grid-template-columns:29% 1fr 29%;height:58px;border-bottom:1px solid #ddd}
+.oct>button{background:#f71219;color:#fff;border-radius:0;padding:2px 8px;line-height:1.1;font:600 20px var(--cond)}
+.oct>button.upc{background:#1565e8}
+.oct small{display:block;text-align:left;font-size:14px}.oct>button b{font-size:30px}
+.oct .vol{display:flex;align-items:center;justify-content:space-between}
+.oct .vol button{background:none;font-size:22px;padding:8px 12px}
+.oct .vol span{font-size:21px}
+.cbox{position:relative;flex:1;min-height:0}
+.ctitle b{color:#0b57e3;font-weight:700;font-size:18px}.ctitle b span{color:#111;font-weight:400}.ctitle b #cName{color:#0b57e3;font-weight:700}.ctitle small{color:#111}
+.tabbar{left:0;right:0;bottom:0;transform:none;width:100%;max-width:720px;margin:0 auto;height:calc(68px + env(safe-area-inset-bottom));padding:4px 0 env(safe-area-inset-bottom);border:0;border-radius:0;box-shadow:none;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+.tabbar button[aria-current="page"]{background:none}
+.tabbar button{position:relative}
+.tabbar .pill{background:var(--panel);border-radius:6px;padding:1px 10px;font-size:14px}
+.tabbar .badge{position:absolute;top:2px;left:calc(50% + 6px);background:#f71219;color:#fff;border-radius:99px;min-width:19px;font:600 12px/19px var(--font);font-style:normal}
+#simLine{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:21;background:var(--bg);color:var(--muted);text-align:center;font-size:12px;line-height:20px}
+body.hasSim .cv{bottom:calc(88px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -267,16 +291,12 @@ dialog.sheet[open]{animation:up .22s ease-out}
     </div>
   </div>
   <div class="hv" data-v="chart" hidden>
-    <button class="tfBtn" id="bTf" aria-label="Timeframe">H1</button>
-    <div class="cIcons">
-      <button id="bCross" aria-label="Crosshair" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v7M12 15v7M2 12h7M15 12h7"/></svg></button>
-      <button id="bInd" aria-label="Indicators"><span style="font:italic 400 32px/1 Georgia,'Times New Roman',serif">ƒ</span></button>
-      <button id="bSym" aria-label="Choose market"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="17" r="3"/></svg></button>
-    </div>
-    <div class="cRight">
-      <button id="bType" aria-label="Chart type"><svg viewBox="0 0 36 36"><path d="M18 5a13 13 0 000 26" stroke="#e5483f" stroke-width="7" fill="none"/><path d="M18 5a13 13 0 010 26" stroke="#2a8cf7" stroke-width="7" fill="none"/><path d="M18 11v8l5 3" stroke="#fff" stroke-width="3" fill="none"/></svg></button>
+    <button id="bSym" aria-label="Choose market"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <button id="bCross" aria-label="Crosshair" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v8M12 14v8M2 12h8M14 12h8M11.8 12h.4"/></svg></button>
+    <button id="bInd" aria-label="Indicators"><svg viewBox="0 0 24 24"><path d="M3 20c5 0 5-14 9-14 2 0 1 5 3 5 3 0 3-7 6-7M7 13h9"/><circle cx="3.5" cy="20" r="1"/><circle cx="21" cy="4" r="1"/></svg></button>
+    <button class="tfBtn" id="bTf" aria-label="Timeframe">M5</button>
+    <button id="bType" aria-label="Chart type"><svg viewBox="0 0 36 36"><path d="M18 5a13 13 0 000 26" stroke="#e5483f" stroke-width="7" fill="none"/><path d="M18 5a13 13 0 010 26" stroke="#2a8cf7" stroke-width="7" fill="none"/><path d="M18 11v8l5 3" stroke="#fff" stroke-width="3" fill="none"/></svg></button>
       <button id="bNew" aria-label="New order"><svg viewBox="0 0 36 36"><rect x="3" y="7" width="30" height="22" rx="6" fill="#e5483f"/><path d="M18 7h9a6 6 0 016 6v10a6 6 0 01-6 6h-9z" fill="#2a8cf7"/><rect x="12" y="14" width="12" height="8" rx="4" fill="#fff"/></svg></button>
-    </div>
   </div>
   <div class="hv" data-v="trade" hidden>
     <button class="rbtn" id="bWallet" data-open="dlgWallet" aria-label="Account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M3 10h18M7 14h.01M10 14h.01M13 14h.01"/></svg></button>
@@ -302,9 +322,10 @@ dialog.sheet[open]{animation:up .22s ease-out}
 
   <section class="view" id="v-chart" aria-label="Chart" hidden>
     <div class="cv">
-      <canvas id="chart" aria-label="Price chart"></canvas>
+      <div class="oct"><button id="qSell" type="button"><small>SELL</small><span id="qSellPx">—</span></button><div class="vol"><button type="button" id="volDn" aria-label="Less">⌄</button><span id="vol">0.4</span><button type="button" id="volUp" aria-label="More">⌃</button></div><button id="qBuy" type="button"><small>BUY</small><span id="qBuyPx">—</span></button></div>
+      <div class="cbox"><canvas id="chart" aria-label="Price chart"></canvas>
       <button class="ctitle" id="chTitle" aria-label="Choose market"><b><span id="cName">—</span> ▾ <span id="cTfl">H1</span></b><small id="cSub"></small><span id="ohlc" class="num"></span></button>
-      <button id="toLatest" hidden>Latest</button><div class="cNote" id="cNote"></div>
+      <button id="toLatest" hidden>Latest</button><div class="cNote" id="cNote"></div></div>
     </div>
   </section>
 
@@ -348,12 +369,13 @@ dialog.sheet[open]{animation:up .22s ease-out}
   </section>
 </div>
 
+<div id="simLine" hidden></div>
 <nav class="tabbar" id="tabbar" aria-label="Main">
-  <button data-go="quotes" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4"/></svg>Quotes</button>
-  <button data-go="chart" aria-current="false"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><rect x="4.5" y="8" width="5" height="8" rx="1" fill="currentColor"/><rect x="14.5" y="6" width="5" height="9" rx="1" fill="currentColor"/></svg>Chart</button>
-  <button data-go="trade" aria-current="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l3.5-4 3 2.5L17 8"/></svg>Trade</button>
+  <button data-go="quotes" aria-current="page"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg>Quotes</button>
+  <button data-go="chart" aria-current="false"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="5" height="10"/><rect x="14" y="5" width="5" height="10"/><path d="M7.5 3v4M7.5 17v4M16.5 2v3M16.5 15v5"/></svg>Charts</button>
+  <button data-go="trade" aria-current="false"><svg viewBox="0 0 24 24"><path d="M4 18l5-7 5 3 6-9"/><circle cx="4" cy="18" r="1.6"/><circle cx="9" cy="11" r="1.6"/><circle cx="14" cy="14" r="1.6"/><circle cx="20" cy="5" r="1.6"/></svg><span id="tabPL">Trade</span></button>
   <button data-go="history" aria-current="false"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5M12 7v5l3 2"/></svg>History</button>
-  <button data-go="settings" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
+  <button data-go="settings" aria-current="false"><svg viewBox="0 0 24 24"><path d="M3 4h13v11H8l-5 4z"/><path d="M19 9h2v12l-4-3h-7v-3"/></svg>Messages<i class="badge">4</i></button>
 </nav>
 </div>
 <div id="toasts" aria-live="polite"></div>
@@ -535,7 +557,7 @@ dialog.sheet[open]{animation:up .22s ease-out}
   <label class="of"><span>Stop loss distance (USD)</span><input id="bSl" type="number" min="0" step="any" inputmode="decimal"></label>
   <small class="hint">Price movement; 0 disables it.</small>
   <label class="of"><span>Outcome mode</span><select id="bOut"><option value="market">Real market (live price decides)</option><option value="sim12">Simulated: 1–2 losses in 10</option><option value="sim50">Simulated: 5 losses in 10</option><option value="sim80">Simulated: 8 losses in 10</option></select></label>
-  <p id="bOutNote" style="display:none">Simulated outcomes are scripted by this setting, not by the market. They are marked "sim" in History and in the CSV export.</p>
+  <p id="bOutNote" style="display:none"></p>
   <div class="grp" style="margin:0;padding:12px 14px"><div style="display:flex;justify-content:space-between"><span>Trading speed</span><b id="bSpdTx"></b></div>
    <input id="bSpd" type="range" min="0" max="3" step="1" style="width:100%">
    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Normal<br>80 sec</span><span>Fast<br>20 sec</span><span>Faster<br>10 sec</span><span>Fastest<br>1 sec</span></div>
@@ -572,7 +594,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const sess={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- settings ---------- */
-const S=Object.assign({theme:'dark',sym:null,tf:'H1',type:'candles',ma:false,ema:false,sar:false,qview:'adv',hord:'asc',per:'all',favs:FAV0,openLoss:5,confirmReal:true,stake:10,maxStake:0,dayLoss:0,pin:'',bLot:0.01,bDir:'random',bTp:3,bSl:1,bMax:5,bSpd:0,bSym:'frxXAUUSD',bOut:'sim12',bStart:100,tn:{}},store.get('mt5d.settings2',{}));
+const S=Object.assign({theme:'light',sym:null,tf:'M5',type:'candles',ma:false,ema:false,sar:false,qview:'adv',hord:'asc',per:'all',favs:FAV0,openLoss:5,confirmReal:true,stake:10,maxStake:0,dayLoss:0,pin:'',bLot:0.01,bDir:'random',bTp:3,bSl:1,bMax:5,bSpd:0,bSym:'frxXAUUSD',bOut:'sim12',bStart:100,tn:{}},store.get('mt5d.settings2',{}));
 const saveS=()=>store.set('mt5d.settings2',S);
 let mode='practice';           // practice | demo | real
 const D={app:'',tok:'',remember:false,accts:[],cur:'USD',bal:null,pos:new Map(),hist:[],busy:false,id:'',mults:null,noMult:false};
@@ -744,10 +766,10 @@ function draw(){
  const m=cur(),all=CH.c;
  $('cNote').textContent=!m?'Loading markets…':CH.loading?'Loading chart history…':CH.err?CH.err:(!all.length?'No chart data for this market right now.':'');
  if(!m||!all.length){$('ohlc').textContent='';return}
- if(CH.bars==null)CH.bars=Math.round(Math.min(120,Math.max(24,W/13)));
+ if(CH.bars==null)CH.bars=Math.round(Math.min(120,Math.max(24,W/15)));
  const bars=Math.max(12,Math.min(400,CH.bars));CH.off=Math.max(0,Math.min(CH.off,all.length-8));
  const end=all.length-Math.floor(CH.off),start=Math.max(0,end-Math.ceil(bars)),view=all.slice(start,end);
- g.font='13px system-ui,-apple-system,sans-serif';
+ g.font='14px system-ui,-apple-system,sans-serif';
  let lo=Infinity,hi=-Infinity;for(const c of view){if(c.l<lo)lo=c.l;if(c.h>hi)hi=c.h}
  const lines=[];
  pos().filter(p=>p.sym===m.code).forEach(p=>{lines.push({v:p.open,l:`${p.side} ${money(p.stake)}`,col:'accent',dash:[6,3]});
@@ -756,14 +778,14 @@ function draw(){
  lines.forEach(l=>{if(l.v<lo&&l.v>lo-(hi-lo)*.6)lo=l.v;if(l.v>hi&&l.v<hi+(hi-lo)*.6)hi=l.v});
  const pad=(hi-lo)*.06||Math.abs(hi)*1e-4||1;lo-=pad;hi+=pad;
  const R=Math.ceil(g.measureText(fx(m,hi)).width)+18,B=28,pw=W-R,ph=H-B,w=pw/bars;
- const Y=v=>ph-(v-lo)/(hi-lo)*ph,X=i=>pw-(view.length-i-.5)*w;
+ const Y=v=>ph-(v-lo)/(hi-lo)*ph,shift=CH.off<1?bars*.2:0,X=i=>pw-(view.length-i-.5+shift)*w;
  g.lineWidth=1;g.textBaseline='middle';
  // grid + y labels
- g.setLineDash([3,4]);g.strokeStyle=C('grid');g.fillStyle=C('muted');g.textAlign='left';
- for(const v of niceTicks(lo,hi,Math.max(4,Math.round(ph/58)))){const y=Math.round(Y(v))+.5;g.beginPath();g.moveTo(0,y);g.lineTo(pw,y);g.stroke();g.fillText(fx(m,v),pw+8,y)}
+ g.fillStyle=C('muted');g.textAlign='left';
+ for(const v of niceTicks(lo,hi,Math.max(4,Math.round(ph/40)))){const y=Math.round(Y(v))+.5;g.beginPath();g.fillText(fx(m,v),pw+8,y)}
  // x grid + labels
  const daily=TFS[S.tf]>=86400,every=Math.max(1,Math.ceil(120/w));g.textAlign='center';
- view.forEach((c,i)=>{if((start+i)%every===0){const x=Math.round(X(i))+.5;if(x<pw-34&&x>30){g.strokeStyle=C('grid');g.beginPath();g.moveTo(x,0);g.lineTo(x,ph);g.stroke();g.fillStyle=C('muted');g.fillText(tlabel(c.t,daily),x,H-12)}}});
+ view.forEach((c,i)=>{if((start+i)%every===0){const x=Math.round(X(i))+.5;if(x<pw-34&&x>30){g.fillStyle=C('muted');g.fillText(tlabel(c.t,daily),x,H-12)}}});
  g.setLineDash([]);g.strokeStyle=C('grid');g.beginPath();g.moveTo(pw+.5,0);g.lineTo(pw+.5,ph);g.moveTo(0,ph+.5);g.lineTo(pw,ph+.5);g.stroke();
  g.textAlign='left';
  // series
@@ -777,10 +799,10 @@ function draw(){
  if(S.sar){const sv=sarCalc(all);g.fillStyle='#19e63c';view.forEach((c,i)=>{const v=sv[start+i];if(v==null)return;const x=X(i),y=Y(v);if(y<0||y>ph)return;g.beginPath();g.moveTo(x,y-3.2);g.lineTo(x+3.2,y);g.lineTo(x,y+3.2);g.lineTo(x-3.2,y);g.closePath();g.fill()})}
  const tag=(v,col,txt)=>{const y=Y(v);g.fillStyle=C(col);g.fillRect(pw+1,y-10,R-1,20);g.fillStyle='#fff';g.textAlign='left';g.fillText(txt??fx(m,v),pw+8,y)};
  lines.forEach(l=>{if(l.v<lo||l.v>hi)return;const y=Y(l.v);g.strokeStyle=C(l.col);g.setLineDash(l.dash);g.beginPath();g.moveTo(0,y);g.lineTo(pw,y);g.stroke();g.setLineDash([]);g.fillStyle=C(l.col);g.textAlign='left';g.fillText(l.l,8,y-9);tag(l.v,l.col)});
- const last=all[all.length-1],lp=m.p??last.c;if(lp>lo&&lp<hi&&CH.off<1){const y=Y(lp),upc=last.c>=last.o;g.strokeStyle=C(upc?'cup':'cdn');g.setLineDash([2,3]);g.beginPath();g.moveTo(0,y);g.lineTo(pw,y);g.stroke();g.setLineDash([]);tag(lp,upc?'cup':'cdn')}
+ const last=all[all.length-1],lp=m.p??last.c,bp=+bid(m)||lp;if(bp>lo&&bp<hi&&CH.off<1){const y=Y(bp),step=TFS[S.tf],left=Math.max(0,Math.ceil(step-Date.now()/1000%step));g.strokeStyle=C('cdn');g.beginPath();g.moveTo(0,y);g.lineTo(pw,y);g.stroke();g.fillStyle=C('cup');g.fillRect(pw+1,y-11,R-1,39);g.fillStyle='#fff';g.fillText(fx(m,bp),pw+8,y);g.fillText(String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'),pw+8,y+18)}
  // crosshair
  let info=null;
- if((CH.cross||CH.mouse)&&CH.hover&&CH.hover.x<pw&&CH.hover.y<ph){const i=Math.max(0,Math.min(view.length-1,view.length-1-Math.floor((pw-CH.hover.x)/w)));info=view[i];
+ if((CH.cross||CH.mouse)&&CH.hover&&CH.hover.x<pw&&CH.hover.y<ph){const i=Math.max(0,Math.min(view.length-1,view.length-1-Math.floor((pw-CH.hover.x)/w-shift)));info=view[i];
   g.strokeStyle=C('muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(X(i),0);g.lineTo(X(i),ph);g.moveTo(0,CH.hover.y);g.lineTo(pw,CH.hover.y);g.stroke();g.setLineDash([]);
   g.fillStyle=C('fg');g.fillRect(pw+1,CH.hover.y-10,R-1,20);g.fillStyle=C('bg');g.textAlign='left';g.fillText(fx(m,lo+(ph-CH.hover.y)/ph*(hi-lo)),pw+8,CH.hover.y)}
  $('ohlc').textContent=info?`${tlabel(info.t,daily)}  O ${fx(m,info.o)}  H ${fx(m,info.h)}  L ${fx(m,info.l)}  C ${fx(m,info.c)}`:'';
@@ -1003,13 +1025,13 @@ function paint(){
  paintMarkets();
  const m=cur();
  $('bTf').textContent=S.tf;$('cTfl').textContent=S.tf;
- if(m){$('cName').textContent=m.short;$('cSub').textContent=m.name+(m.open?'':' · closed');$('tSym').textContent=m.short;
+ if(m){const au=/XAU/.test(m.code);$('cName').textContent=au?'XAUUSD.ecn':m.short;$('cSub').textContent=(au?'GOLD vs US Dollar':m.name)+(m.open?'':' · closed');$('tSym').textContent=m.short;
   $('sellPx').textContent=fx(m,bid(m));$('buyPx').textContent=fx(m,ask(m))}
  for(const t of l){const a=document.getElementById('cu-'+t.id),p=document.getElementById('pl-'+t.id);
   if(a)a.textContent=fx(t.sym,t.cur);if(p){p.textContent=fm(t.pl);p.className='pl '+(t.pl>=0?'up':'down')}}
  $('stMail').textContent='';
  $('stAcct').textContent=mode==='practice'?'Deriv':`${modeLbl()} · ${D.id||''}`;
- $('stTheme').textContent={light:'Light',dark:'Dark',system:'Match system'}[S.theme]||'Dark';
+ $('stTheme').textContent={light:'Light',dark:'Dark',system:'Match system'}[S.theme]||'Light';
  $('stTrade').textContent=(mode==='practice'?'Opening loss '+money(S.openLoss,'USD'):'Real account')+(S.maxStake?' · max stake '+S.maxStake:'');$('stPin').textContent=S.pin?'On':'Off';
  lockUI();if($('dlgOrder').open)sumPanel();
  if(view==='chart')draw();
@@ -1041,7 +1063,7 @@ function renderHistory(){
   const rows=hist.map(t=>hrow(symLbl(t.sym),`${t.side} ${t.lot?(+t.lot).toFixed(2):+t.stake}`,t.side,fm(+t.pl),pc(+t.pl),`${f5(t.sym,t.open)} → ${f5(t.sym,t.close)}`,dts(t.end),t.id));
   h+=(asc?depRow:'')+rows.join('')+(asc?'':depRow);
   const z=prac?fm(0):'—';
-  h+=sm('Deposit',prac?fm(((P.t0||0)>=ps?(P.start||10000):0)+pcash.filter(c=>c.amt>0).reduce((a,c)=>a+c.amt,0)):'—',1)+sm('Withdrawal',prac?fm(pcash.filter(c=>c.amt<0).reduce((a,c)=>a+c.amt,0)):'—')+sm('Profit',fm(tot))+sm('Swap',z)+sm('Commission',z)+sm('Balance',bal==null?'—':fm(bal))+(hist.some(t=>t.sim)?'<div class="simnote"></div>':'');
+  h+=sm('Deposit',prac?fm(((P.t0||0)>=ps?(P.start||10000):0)+pcash.filter(c=>c.amt>0).reduce((a,c)=>a+c.amt,0)):'—',1)+sm('Withdrawal',prac?fm(pcash.filter(c=>c.amt<0).reduce((a,c)=>a+c.amt,0)):'—')+sm('Profit',fm(tot))+sm('Swap',z)+sm('Commission',z)+sm('Balance',bal==null?'—':fm(bal))+(hist.some(t=>t.sim)?'':'');
   if(!hist.length)h='<div class="empty"><b>No closed positions yet</b>Closed positions appear here.</div>'+h}
  else if(hseg==='ord'){
   const ol=(prac?(P.olog||[]):[]).filter(o=>(o.time||0)>=ps).slice().sort((a,b)=>dir(a.time,b.time));
@@ -1231,7 +1253,7 @@ $('stakeChips').innerHTML=[10,25,50,100,250].map(v=>`<button data-chip="${v}">${
 $('stake').value=S.stake;$('setOC').value=S.openLoss;$('setConfirm').checked=S.confirmReal;
 document.querySelectorAll('#hSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===hseg));
 $('foot').textContent='Prices stream live from Deriv. The Deriv account uses virtual money. Real mode places actual multiplier contracts through your own Deriv account. Multipliers can lose your entire stake; trade only what you can afford to lose.';
-applyTheme(S.theme);renderCats();renderMarkets();renderMult();renderBook();setMode('practice',true);go('quotes');
+if(!S.white){S.theme='light';S.white=1}applyTheme(S.theme);renderCats();renderMarkets();renderMult();renderBook();setMode('practice',true);go('quotes');
 pub.connect(CFG.PUB);
 setInterval(sched,1000);
 
@@ -1363,6 +1385,20 @@ async function exportCsv(){
 showLock();
 })();
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* one-click bar + tab P/L */
+{let v=.4,prev=null;const el=i=>document.getElementById(i);
+const vol=d=>{v=Math.max(.01,+(v+d).toFixed(2));el('vol').textContent=v};
+el('volDn').onclick=()=>vol(-.1);el('volUp').onclick=()=>vol(.1);
+const order=()=>{el('bNew').click();el('stake').value=+(v*100).toFixed(2);el('stake').dispatchEvent(new Event('input',{bubbles:true}))};
+el('qSell').onclick=order;el('qBuy').onclick=order;
+const big=t=>t.replace(/(\.\d\d)/,'<b>$1</b>').replace('<b>.','.<b>');
+setInterval(()=>{const m=cur();if(m){const p=+bid(m),up=prev!=null&&p>prev;if(p!==prev){el('qSell').classList.toggle('upc',up);el('qBuy').classList.toggle('upc',up);prev=p}
+ el('qSellPx').innerHTML=big(fx(m,bid(m)));el('qBuyPx').innerHTML=big(fx(m,ask(m)))}
+ const l=pos(),t=el('tabPL');t.className=l.length?'pill':'';t.textContent=l.length?l.reduce((a,x)=>a+(+pPL(x)||0),0).toFixed(2):'Trade';
+ el('simLine').hidden=!(mode==='practice'&&view!=='quotes'&&view!=='settings'&&(l.some(x=>x.sim)||(P.hist||[]).some(x=>x.sim)));
+ document.body.classList.toggle('hasSim',!el('simLine').hidden);
+ if(view==='chart')sched()},500)}
+</script>
 </body>
 </html>
