@@ -506,6 +506,54 @@ body{font-family:Roboto,system-ui,sans-serif}
 
 .dhead{padding-bottom:16px}.dman{padding-top:16px}
 .dtx #dName{font-size:16px}.dtx #dAcc{font-size:14.5px}
+
+/* v3: match the Samsung photo */
+.sm,#v-history .sm{font:500 15px/28px Roboto}
+.sm span{font-weight:700}
+.sm b{font-weight:500}
+.hv[data-v="trade"] .ttl h1{font:400 22px/1.15 var(--cond)}
+.hv[data-v="trade"] .ttl.two h1{font:400 15px/1.2 Roboto}
+.ttl.two #curTtl{font:400 22px/1.1 var(--cond)}
+#curTtl.up{color:var(--up)}#curTtl.down{color:#d2453b}
+.prow{padding:7px 14px;border-bottom:1px solid var(--lineh);row-gap:0}
+.prow .t1{font:700 16.5px/1.2 var(--cond)}
+.prow .t1 i{font-weight:400;margin-left:4px}
+.prow .t2{font:700 16.5px/1.2 var(--cond);color:#777}
+.prow .pl{font:700 19px var(--cond)}
+.prow .pl.down{color:#c4000a}
+.ar{display:inline-block;width:18px;height:9px;margin:0 5px;vertical-align:middle;font-size:0;background:currentColor;color:#777;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'><path d='M1 6h21M17 1.500L22.500 6 17 10.500' fill='none' stroke='black' stroke-width='2.100' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'><path d='M1 6h21M17 1.500L22.500 6 17 10.500' fill='none' stroke='black' stroke-width='2.100' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}
+.hr .ar{width:16px}
+.npill{font:400 14px/20px Roboto}
+.phead{font:400 15px Roboto}
+#posMore{font-size:15px;letter-spacing:1px;font-weight:700}
+
+/* v3b */
+.sm,#v-history .sm{font-size:16px;line-height:29px}
+.sm b{font-size:16.5px}
+.sm .dots{background:radial-gradient(circle,#dcdcdc 1px,transparent 1.3px) 0 50%/6px 4px repeat-x}
+.hv[data-v="trade"] .ttl.two h1{font-size:13.5px}
+.ttl.two #curTtl{font-size:19px}
+.prow .t1,.prow .t2{font-size:17.3px}
+.prow .pl{font-size:18.5px}
+.phead{font-size:16px;padding:8px 14px}
+.tabbar button{font-size:14px}
+.ar{width:15px;margin:0 5px}
+
+/* v4: width-proportional sizes (photo = 360dp wide), lighter weights */
+:root{--k:calc(min(100vw,460px)/411)}
+.sm,#v-history .sm{font-size:calc(16*var(--k));line-height:calc(29*var(--k))}
+.sm b{font-size:calc(16.5*var(--k));font-weight:500}
+.sm span{font-weight:700}
+.hv[data-v="trade"] .ttl h1{font-size:calc(22*var(--k))}
+.hv[data-v="trade"] .ttl.two h1{font-size:calc(13.5*var(--k))}
+.ttl.two #curTtl{font-size:calc(19*var(--k))}
+.prow{padding:calc(7*var(--k)) 14px}
+.prow .t1{font-size:calc(17.3*var(--k))}
+.prow .t2{font-size:calc(17.3*var(--k));font-weight:500;color:#7a7a7a}
+.prow .pl{font-size:calc(18.5*var(--k))}
+.phead{font-size:calc(16*var(--k));font-weight:500}
+.tabbar button{font-size:calc(14*var(--k))}
+.npill{font-size:calc(14*var(--k))}
 </style>
 </head>
 <body>
@@ -1322,7 +1370,7 @@ function paintMarkets(){
 
 function paint(){
  const b=balance(),eq=equity(),l=pos(),pl=openPL(),mar=l.reduce((a,t)=>a+(+t.stake||0),0);
- try{const cu=mode==='practice'?'USD':((D.accts||[]).find(a=>a.id===D.id)||{}).cur||'USD',h=$('curTtl');h.textContent=l.length?`${fm(pl)} ${cu}`:'';const np=$('navPill');np.textContent=l.length?fm(pl):(b==null?'—':fm(b));np.className='npill '+(l.length?(pl>=0?'up':'down'):'');h.classList.toggle('up',l.length>0&&pl>=0);h.classList.toggle('down',l.length>0&&pl<0)}catch(e){}
+ try{const cu=mode==='practice'?'USD':((D.accts||[]).find(a=>a.id===D.id)||{}).cur||'USD',h=$('curTtl');h.textContent=l.length?`${fm(pl)} ${cu}`:'';h.parentNode.classList.toggle('two',l.length>0);const np=$('navPill');np.textContent=l.length?fm(pl):(b==null?'—':fm(b));np.className='npill '+(l.length?(pl>=0?'up':'down'):'');h.classList.toggle('up',l.length>0&&pl>=0);h.classList.toggle('down',l.length>0&&pl<0)}catch(e){}
  $('rMar').hidden=$('rLvl').hidden=$('posHead').hidden=!l.length;$('sMar').textContent=fm(mar);$('sLvl').textContent=mar&&eq!=null?fm(eq/mar*100):'—';
  $('sBal').textContent=b==null?'—':fm(b);$('sEq').textContent=eq==null?'—':fm(eq);$('sFree').textContent=eq==null?'—':fm(eq-mar);
  $('mBal').textContent=b==null?'—':money(b);$('mEq').textContent=eq==null?'—':money(eq);

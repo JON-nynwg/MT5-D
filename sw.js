@@ -1,4 +1,4 @@
-const CACHE='mt5-desk-v34-android';
+const CACHE='mt5-desk-v36-android';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','mt5-logo.png','fonts/roboto-latin-400-normal.woff2','fonts/roboto-latin-500-normal.woff2','fonts/roboto-latin-700-normal.woff2','fonts/roboto-condensed-latin-400-normal.woff2','fonts/roboto-condensed-latin-500-normal.woff2','fonts/roboto-condensed-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
